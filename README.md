@@ -3,11 +3,11 @@
 **Author:** Gabriel Magalhães Nunes Guimarães · ORCID [0000-0001-6289-2233](https://orcid.org/0000-0001-6289-2233)  
 **License:** CC-BY-4.0  
 **Repository:** https://github.com/gabrielguimaraessani/farey-irrational-boundary  
-**Status:** prepared for deposit, not yet published.
+**Status:** published on Zenodo (DOI: 10.5281/zenodo.25436968, https://zenodo.org/records/25436968).
 
 One-sided criterion for the boundary of a Farey covering with irrational aperture, profile of large excursions, spectra for the golden ratio and √2, logarithmic frequency, and a two-phase law for quadratic apertures.
 
-The manuscript (English version) is in [manuscrito/main.pdf](manuscrito/main.pdf). The supplement and code will also be deposited on Zenodo: [DOI-ZENODO].
+The manuscript (English version) is in [manuscrito/main.pdf](manuscrito/main.pdf). The supplement and code are also deposited on Zenodo: [10.5281/zenodo.25436968](https://zenodo.org/records/25436968).
 
 ## Contents
 

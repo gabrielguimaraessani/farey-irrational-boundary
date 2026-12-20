@@ -9,12 +9,15 @@ authors:
     orcid: "https://orcid.org/0000-0001-6289-2233"
 license: CC-BY-4.0
 repository-code: "https://github.com/gabrielguimaraessani/farey-irrational-boundary"
-# doi: [DOI-ZENODO]
+doi: "10.5281/zenodo.25436968"
+url: "https://zenodo.org/records/25436968"
 preferred-citation:
-  type: unpublished
+  type: generic
   title: "The Irrational Boundary of a Farey Covering: One-Sided Approximation and Logarithmic Laws"
   authors:
     - family-names: "Guimarães"
       given-names: "Gabriel Magalhães Nunes"
       orcid: "https://orcid.org/0000-0001-6289-2233"
   year: 2026
+  doi: "10.5281/zenodo.25436968"
+  url: "https://zenodo.org/records/25436968"
