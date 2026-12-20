@@ -1,0 +1,70 @@
+\begin{thebibliography}{10}
+
+\bibitem{R01}
+R.~Sherman Lehman.
+\newblock Factoring large integers.
+\newblock {\em Mathematics of Computation}, 28:637--646, 1974.
+\newblock \href{https://doi.org/10.1090/S0025-5718-1974-0340163-2}{DOI
+  10.1090/S0025-5718-1974-0340163-2}.
+
+\bibitem{R17}
+Giovanni Panti.
+\newblock The weighted {Farey} sequence and a sliding section for the horocycle
+  flow.
+\newblock \href{https://arxiv.org/pdf/1503.02539}{arXiv:1503.02539}.
+
+\bibitem{R18}
+Byron Heersink.
+\newblock Poincar{\'e} sections for the horocycle flow in covers of
+  {$\mathrm{SL}(2,\mathbb{R})/\mathrm{SL}(2,\mathbb{Z})$} and applications to
+  {Farey} fraction statistics.
+\newblock \href{https://arxiv.org/pdf/1403.7502}{arXiv:1403.7502}.
+
+\bibitem{R19}
+Florin~P. Boca, Byron Heersink, and Paul Spiegelhalter.
+\newblock Gap distribution of {Farey} fractions under some divisibility
+  constraints.
+\newblock \href{https://arxiv.org/pdf/1301.0277}{arXiv:1301.0277}.
+
+\bibitem{R20}
+Jaroslav Han{\v c}l and Ond{\v r}ej Turek.
+\newblock One-sided {Diophantine} approximations.
+\newblock {\em J. Phys. A}, 52:045205, 2019.
+\newblock \href{https://arxiv.org/pdf/1809.01013}{arXiv:1809.01013}.
+
+\bibitem{R21}
+Gerhard Ramharter.
+\newblock {\"U}ber asymmetrische diophantische {Approximationen}.
+\newblock {\em J. Number Theory}, 14:269--279, 1982.
+\newblock
+  \href{https://www.sciencedirect.com/science/article/pii/0022314X8290052X}{DOI
+  10.1016/0022-314X(82)90052-X}.
+
+\bibitem{R22}
+Gerardo Gonz{\'a}lez~Robert, Mumtaz Hussain, Benjamin Ward, and Lauren White.
+\newblock Continued fractions with large prime partial quotients.
+\newblock \href{https://arxiv.org/pdf/2507.17167}{arXiv:2507.17167}.
+
+\bibitem{AthreyaMargulis}
+Jayadev~S. Athreya and Gregory~A. Margulis.
+\newblock Logarithm laws for unipotent flows, {I}.
+\newblock {\em Journal of Modern Dynamics}, 3(3):359--378, 2009.
+\newblock \href{https://doi.org/10.3934/jmd.2009.3.359}{DOI
+  10.3934/jmd.2009.3.359}.
+  \href{https://arxiv.org/abs/0811.2806}{arXiv:0811.2806}.
+
+\bibitem{LiBCZ}
+Yiming Li.
+\newblock Logarithm laws for the {BCZ} map.
+\newblock {\em Pure and Applied Mathematics Quarterly}, 22(3):929--968, 2026.
+\newblock \href{https://doi.org/10.4310/pamq.260320213538}{DOI
+  10.4310/pamq.260320213538}. 2024 preprint,
+  \href{https://arxiv.org/abs/2403.15160}{arXiv:2403.15160}.
+
+\bibitem{R69}
+Michel Coste.
+\newblock An introduction to semialgebraic geometry.
+\newblock \href{https://arxiv.org/pdf/2611.31550}{arXiv:2611.31550}.
+\newblock Sections 1.3.1 and 2.3.
+
+\end{thebibliography}

@@ -1,0 +1,4 @@
+SHA-256 dos programas, entradas e três saídas de referência OK
+cobertura.py | saída idêntica byte a byte
+constantes.py | saída idêntica byte a byte
+transicoes.py | saída idêntica byte a byte

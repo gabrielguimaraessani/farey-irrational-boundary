@@ -1,0 +1,9 @@
+F6 | dígito 16 | corte médio e duas ordens adjacentes à transição OK
+F6 | dígito 64 | corte médio e duas ordens adjacentes à transição OK
+F6 | dígito 256 | corte médio e duas ordens adjacentes à transição OK
+F6 | dígito 1024 | corte médio e duas ordens adjacentes à transição OK
+F8 | phi | primeiro retorno da base módulo oito em 6 transições
+F8 | raiz2 | primeiro retorno da base módulo oito em 4 transições
+F8 | R5 | primeiro retorno da base módulo oito em 6 transições
+F8 | R5 | 289 direções | fases, representantes e degraus OK
+OK | Testes finitos sem conclusão sobre equidistribuição ou pontos isolados.

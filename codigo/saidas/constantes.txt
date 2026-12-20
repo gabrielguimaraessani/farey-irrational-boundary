@@ -1,0 +1,8 @@
+F7 | razão áurea, dois tipos de recorde de raiz de dois e exclusão de rivais OK
+F7 | janela separada em c=1 e derivada nula em c=c1 OK
+F7 | média de 1/sigma nas quatro classes ímpares para cada K ímpar = 3/16
+F7 | p(1) = 0,00090812812… | 11 casas por truncamento certificadas
+     0 < 10^11 p(1) - 90812812 < 1 | 32 termos e resto positivo limitado
+F6 | valor do perfil em x=1/2 = 1
+F9 | topo do perfil = 1/64 | integral = 1/48 | coeficiente da média = 1/96
+OK | Contas finitas. Nenhuma equidistribuição ou passagem ao limite foi testada.

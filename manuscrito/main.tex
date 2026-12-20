@@ -1,0 +1,1286 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=14pt]{geometry}
+\usepackage{microtype,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{tinta}{HTML}{172F42}
+\definecolor{mar}{HTML}{006962}
+\hypersetup{linkcolor=mar,citecolor=mar,urlcolor=mar,
+ pdftitle={The Irrational Boundary of a Farey Covering. One-Sided Approximation and Logarithmic Laws},
+ pdfauthor={Gabriel Magalhães Nunes Guimarães},
+ pdfsubject={One-sided approximation, quadratic spectra, and logarithmic covering laws}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{mar}The Irrational Boundary of a Farey Covering}
+\fancyhead[R]{\small\sffamily\color{tinta}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.3em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{problem}{Open Problem}
+\newcommand{\astc}{\alpha_*}
+\newcommand{\fim}{\alpha_{\mathrm{end}}}
+\newcommand{\pat}{\alpha_0}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Acc}{\operatorname{Acc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\tagline}[1]{\par\medskip\noindent\textbf{\color{mar}#1}\enspace}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{tinta}The Irrational Boundary of a Farey Covering\par}
+\vspace{0.45em}
+{\Large One-Sided Approximation and Logarithmic Laws\par}
+\vspace{0.75em}
+{\normalsize Gabriel Magalh\~aes Nunes Guimar\~aes\par}
+\vspace{0.2em}
+{\small ORCID: \href{https://orcid.org/0000-0001-6289-2233}{0000-0001-6289-2233} \quad\textbar\quad License: \href{https://creativecommons.org/licenses/by/4.0/}{CC-BY-4.0}\par}
+\end{center}
+\begin{abstract}
+For odd $N$, we study the covering of the integers in $(\sqrt N,\sqrt{RN}]$ by
+intervals determined by reduced fractions with $uv\le\ceil{cN^{1/3}}$,
+where $u$ and $v$ are the numerator and denominator. For fixed irrational $R>1$,
+the normalized threshold has limit inferior $1/(4c)$. Above this value, it
+suffices to test $\floor{\sqrt{RN}}$. The cost at this endpoint depends on the
+quality of rational approximations to $R$ from above. We determine the growth
+exponent, the profile of large excursions, and two metric upper bounds. For the
+original modular rule with $c=1$, there is convergence at the golden ratio and
+a band separated from the plateau at $\sqrt2$. We compute the logarithmic
+frequency of this band. With the same rule and fixed $c>0$, we obtain a
+two-phase logarithmic law for every quadratic aperture. Only finitely many
+accumulation values can lie outside the support. We also study a second limit
+for single-digit periods.
+\end{abstract}
+
+\section{Introduction}
+Between two consecutive centers, a point can be covered from either side.
+Beyond the last center, only directions to the left remain. Rounding the height
+by a single unit can then decide the covering of the entire sector. There are
+two distinct questions. When does the endpoint cost remain bounded? Even when
+it does, which values does it visit along the odd integers?
+
+The product dissection appears in the work of Lehman \cite{R01}. If
+$\xi=u/v$ ranges over $[1,R]$, the condition $uv\le X$ is equivalent to
+$v\sqrt{\xi}\le\sqrt X$. This is a weighted-denominator cutoff in the language
+of Panti \cite{R17}. Here the target also varies with $N$, and the height
+passes through two ceilings and a congruence class. Gap laws for Farey subsets
+\cite{R18,R19} provide points of comparison. To describe the endpoint we use
+one-sided approximation \cite{R20,R21}, with a distinct effect on each side of
+$R$.
+
+The interest in retaining the roundings stems from the change of scale. In
+large excursions, bounded modular steps yield the same normalized profile. By
+contrast, for weights $\sqrt{uv}$ comparable to $N^{1/6}$, one unit in the
+height carries a normalized cost of order one. At $\sqrt2$, the frequency of
+exceeding the plateau therefore depends on the admissible congruence classes.
+The rule we study preserves a natural arithmetic restriction of the dissection,
+even when one requires the covering of all integers.
+
+Sections~2 to~7 develop the reduction, the profile, and the two examples
+without invoking the appendices. Appendix~\ref{ap:quadraticas} establishes the
+general law for quadratic apertures, and Appendix~\ref{ap:um-digito} studies a
+family in which the period digit grows.
+
+\section{Conventions and integer thresholds}\label{sec:modelo}
+Fix an irrational $R>1$, $c>0$, and $B\in\Z_{\ge0}$. Take a positive odd
+integer $N$ and write
+\[
+ T=N^{1/6},\qquad X=\ceil{cT^2},\qquad \pat=\frac1{4c},\qquad
+ Q_0=\sqrt{RN},\qquad Q=\floor{Q_0}.
+\]
+All limits as $N\to\infty$ run over odd integers. Logarithms are natural.
+Implicit constants may depend on the fixed parameters and on the bound for the
+step sizes. We take $N$ sufficiently large so that the sector contains integers.
+A direction $W=(u,v)$ is admissible if $u,v$ are coprime positive integers,
+$1\le u/v\le R$, and $K=uv\le X$. Set $A=\sqrt K$, $P_W=2AT^3$, and
+$H_W(q)=vq+uN/q$. For each direction choose an integer step
+$1\le\sigma_W\le\sigma_{\max}$ and an integer residue $a_W$ independent of
+$\alpha$. Dependence on $N$ is allowed. For $\alpha>0$, define
+\begin{equation}\label{eq:teto}
+ S_W(\alpha)=\min\{s\in\Z:\ s\equiv a_W\pmod{\sigma_W},\
+ s\ge\ceil{P_W}+\ceil{\alpha T/A}+B\}.
+\end{equation}
+A direction covers $q$ when $H_W(q)\le S_W(\alpha)$. The infimum of all
+$\alpha>0$ that cover every integer $T^3<q\le Q$ by some direction is $\astc$.
+Denote by $\fim$ the infimum for $Q$ alone. We do not require $q\mid N$.
+
+The \emph{original rule}, used in the quadratic laws, has $B=0$ and
+\begin{equation}\label{eq:regra}
+(\sigma_W,a_W)=
+\begin{cases}
+(2,1) & K\text{ even},\\
+(4,2) & KN\equiv1,5\pmod 8,\\
+(8,4) & KN\equiv3\pmod 8,\\
+(8,0) & KN\equiv7\pmod 8 .
+\end{cases}
+\end{equation}
+To understand these classes, suppose $q\mid N$ and write $x=vq$ and $y=uN/q$.
+Then $H_W(q)=x+y$ and $xy=KN$. When $K$ is even, primitivity and the oddness of
+$N$ make exactly one of the factors even. When $K$ is odd, $x^2\equiv1\pmod8$,
+hence $x+y\equiv x(1+KN)\pmod8$. This yields the last three lines of
+\eqref{eq:regra}, reducing modulo four when $KN\equiv1\pmod4$. Thus the
+ceilings run over classes compatible with divisor heights. For an arbitrary
+point of the sector we use only the covering inequality.
+
+\begin{lemma}[The jump side]\label{lem:indice}
+For each $W$ set $p_W=\ceil{P_W}$, $h_W'=\ceil{H_W(Q)}$, and
+\[
+ s_W^-=h_W'-1-((h_W'-1-a_W)\bmod\sigma_W),\qquad
+ j_W=\max(0,s_W^--p_W-B).
+\]
+The remainder modulo $\sigma_W$ lies in $\{0,\ldots,\sigma_W-1\}$. Then
+\begin{equation}\label{eq:indice}
+ J=\min_W K j_W^2,\qquad \fim=\frac{\sqrt J}{T}.
+\end{equation}
+If $J>0$, the endpoint still fails at equality $\alpha=\fim$.
+\end{lemma}
+\begin{proof}
+The largest integer in the class strictly below $H_W(Q)$ is $s_W^-$, even when
+the height is an integer. The first sufficient ceiling requires
+$\ceil{\alpha T/A}>s_W^--p_W-B$. Since the right-hand side is an integer, the
+threshold of the direction is $Aj_W/T$ and the inequality is strict for a
+positive threshold. There are only finitely many directions. Taking the minimum
+proves the formula and justifies taking the right-hand limit when inspecting a
+jump.
+\end{proof}
+
+\section{The plateau and the last integer}\label{sec:patamar}
+\begin{theorem}[Boundary reduction]\label{th:reduz}
+There exists $M>0$ such that, for all sufficiently large odd $N$,
+\begin{equation}\label{eq:fronteira}
+ \max\{\pat-M/T,\fim\}\le\astc\le\max\{\pat,\fim\}.
+\end{equation}
+In particular, $\astc>\pat$ is equivalent to $\fim>\pat$, and in that case
+$\astc=\fim$. Moreover, $\liminf_{N\to\infty}\astc=\pat$.
+\end{theorem}
+
+\begin{proof}[Proof of the inequalities]
+We omit $W$ whenever it is clear from context. With $C_0=B+1+\sigma_{\max}$,
+the slack satisfies
+\begin{equation}\label{eq:folga}
+ \alpha T/A\le S-P\le \alpha T/A+C_0 .
+\end{equation}
+In the coordinate $\tau=\log(q/T^3)$, we have
+$H=P\cosh(\tau-\frac12\log(u/v))$. The covered interval has center
+$\frac12\log(u/v)$ and radius
+\[
+ \rho_A=2\arsinh\left(\frac{\sqrt{S-P}}{2\sqrt{AT^3}}\right).
+\]
+Between consecutive integers from $1$ up to $\ceil R$, insert mediants as long
+as they fit within the cutoff, and finally restrict to $[1,R]$. For large $N$
+the initial integers fit. Between vectors of unit determinant every interior
+vector is a strictly positive integer combination of the two. Their sum has the
+smallest product and insertion preserves unimodularity. This proves that the
+list is exhaustive.
+
+For neighbors of weights $A,C$, the distance $g$ between centers satisfies
+$\sinh g=1/(2AC)$ by the determinant identity. The product of the first
+excluded mediant is $A^2+C^2+\sqrt{4A^2C^2+1}<(A+C)^2+1$. Being an integer at
+least $X+1$, it implies $A+C>\sqrt X$. At $\alpha=\pat$, from
+$\sinh(2\arsinh x)\ge2x$ we obtain
+\[
+ AC\sinh(\rho_A+\rho_C)\ \ge\ (A+C)\frac{\sqrt{\pat}}{T}\
+ >\ \frac12=AC\sinh g .
+\]
+This covers the continuous interval up to the last center. If $Q$ lies beyond
+it, every height $H_W$ is increasing from that point onward. The direction that
+covers $Q$ therefore also covers the remaining stretch up to $Q$. Applying this
+argument to every $\alpha>\max(\pat,\fim)$ and taking the infimum yields the
+upper bound.
+
+For the lower bound, at $\alpha=\pat-M/T$ with $M>C_0$, the right edge of
+$1/1$ is at most $T^{-1}\sqrt{\pat-(M-C_0)/T}$. For any other direction, the
+center lies at distance at least $\arsinh(1/(2A))$ from the origin, since
+$u-v\ge1$. From \eqref{eq:folga} and $A\le\sqrt X$ it follows that
+$\rho_A=O(1/(AT))$, uniformly for $0<\alpha\le\pat$.
+If $A\ge\sqrt X/2$, expanding $\arsinh$ gives a left edge of at least
+$1/(2\sqrt X)-O(T^{-2})=\sqrt{\pat}/T-O(T^{-2})$.
+If $A<\sqrt X/2$, use $\arsinh(1/(2A))\ge23/(48A)$, which follows from
+$\arsinh x\ge x-x^3/6$ for $0\le x\le1/2$. Then
+$(23/48-O(T^{-1}))/A$ exceeds $\sqrt{\pat}/T$ for large $T$.
+Choose $M$ so that $(M-C_0)/(2\sqrt{\pat})$ exceeds the constant in the first
+error term. An open interval of length $\gg T^{-2}$ in $\tau$ remains uncovered
+inside any fixed sector, hence of length $\gg T$ in $q$. It contains an
+integer. The inequality $\astc\ge\fim$ is immediate.
+\end{proof}
+
+\subsection{From Farey order to the product cutoff}
+Write $\{x\}=x-\floor x$ and
+\begin{equation}\label{eq:ordem}
+ L=\max\{z\ge1:\ z\floor{Rz}\le X,\ z\in\Z\},\quad
+ g_L=\min_{1\le z\le L}\{zR\},\quad F=\frac{T^2g_L^2}{4R}.
+\end{equation}
+Since $Rz^2-z<z\floor{Rz}\le Rz^2$, we have $L=\sqrt{c/R}\,T+O(1)$.
+Let $u/v<R<a/b$ be the neighbors straddling $R$ among reduced fractions of
+denominator at most $L$. Mediant insertion, now with a denominator bound, gives
+$av-bu=1$ and $v+b>L$.
+
+\begin{lemma}\label{lem:transf}
+The last admissible ratio is $u/v$ and $g_L=vR-u$. Moreover,
+\begin{equation}\label{eq:transf}
+ (1-o(1))F-C_0\sqrt c-o(1)\ \le\ \astc\ \le\ \max\{\pat,F\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+By unimodularity, any $(w,z)$ with $z>0$ and $w/z\le u/v$ can be written as
+$k(u,v)-h(a,b)$ with integers $k\ge1$ and $h\ge0$. Thus $zR-w\ge vR-u$. Apply
+this to $w=\floor{Rz}$ for $z\le L$. The fraction $u/v$ fits within the cutoff
+and attains the minimum.
+
+If a fraction strictly between $u/v$ and $R$ fit, its vector would be
+$k(u,v)+h(a,b)$ with $k,h\ge1$ and $kg_L>h(a-bR)$. Take
+$k_0=\floor{(a-bR)/g_L}+1\le k$. The vector $k_0(u,v)+(a,b)$ would also fit by
+coordinate comparison. Its denominator $z=k_0v+b$ exceeds $L$, and its linear
+error $k_0g_L-(a-bR)$ lies in $(0,g_L)$ by irrationality. Its numerator would
+then be $\floor{Rz}$, contradicting the definition of $L$.
+
+For $y=q^2/N$ and $\xi=w/z$, rationalization gives
+\begin{equation}\label{eq:altura}
+ (H_W(q)-P_W)\frac{\sqrt{wz}}T
+ =C(y,\xi)T^2(zy-w)^2,\qquad
+ C(y,\xi)=\frac{\sqrt{\xi}}{\sqrt y(\sqrt y+\sqrt{\xi})^2}
+ \le\frac1{4y}.
+\end{equation}
+If $Q\le T^3\sqrt{u/v}$, it already belongs to the continuous interval covered
+at $\alpha=\pat$ by the arcs between consecutive centers starting from $1/1$.
+Otherwise, $Q$ lies between the last center and $Q_0$. On that stretch
+$H_{u,v}$ is increasing and, by \eqref{eq:altura} and the lower bound in
+\eqref{eq:folga}, $\alpha=F$ suffices to cover $Q_0$ via the last direction.
+In both cases, \eqref{eq:fronteira} yields the upper bound.
+
+At $Q$ we have $y=R+O(T^{-3})$. For every admissible direction,
+$z\le\sqrt X=O(T)$ and $|zy-w|\ge g_L-O(T^{-2})$. Indeed, for $z>L$
+admissibility forces $w<\floor{Rz}$. The lower convergents show that $g_L\to0$.
+By the upper bound, $\astc=o(T^2)$. Choose a direction that covers $Q$ at
+$\alpha=\astc+T^{-1}$. Since $C$ is bounded away from zero, \eqref{eq:folga}
+and \eqref{eq:altura} give $|zy-w|=o(1)$, hence $\xi\to R$ and $C\to1/(4R)$. In
+$T^2\pos{g_L-O(T^{-2})}^2$ the loss relative to $T^2g_L^2$ is
+$O(g_L)+O(T^{-2})$. The extra slack costs at most
+$C_0\sqrt X/T=C_0\sqrt c+o(1)$. This proves the lower bound.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{th:reduz}]
+Along the lower convergents $u/v$ of $R$ we have $0<vR-u<1/v$. For each large
+product $uv$ one can choose an odd $N$ with $X=uv$, since $cN^{1/3}$ is
+increasing, unbounded, and has increments tending to zero between successive
+odd integers. Then $L=v$, $cT^2=uv+O(1)$, and $F\le T^2/(4Rv^2)=\pat+o(1)$.
+Combine \eqref{eq:transf} and \eqref{eq:fronteira}. The argument remains valid
+within any fixed odd congruence class modulo eight, since the increments still
+tend to zero.
+\end{proof}
+
+\section{Upper approximation and excursions}\label{sec:exc}
+For reduced fractions $a/b>R$ with $b>0$, write $\Delta=a/b-R$ and
+$\delta=b^2\Delta$. Define
+\[
+ \gamma_+(R)=\inf_{a/b>R}\delta,\quad
+ \mu_+(R)=\sup\{\nu:\ 0<\Delta<b^{-\nu}
+                  \text{ for infinitely many reduced fractions }a/b\}.
+\]
+Allowing non-reduced fractions in the infimum gives the same value. Our
+convention for convergents is $p_0/q_0=\floor R$, with even indices for the
+lower convergents. The upper convergents give $\mu_+\ge2$. The reason for the
+asymmetry can be seen in the neighbors of \eqref{eq:ordem}. The determinant
+identity implies
+\begin{equation}\label{eq:dual}
+ b g_L=1-vb\Delta,\qquad
+ Lg_L<(1+v/b)(1-\delta v/b).
+\end{equation}
+A very good approximation from above can, over an interval of orders, prevent
+the error from below from becoming small.
+
+\begin{theorem}[Excursion profile]\label{th:perfil}
+Fix $R,c,B,\sigma_{\max}$ as in Section~\ref{sec:modelo} and a compact set
+$I\subset(0,\infty)$. As $a/b>R$ runs through a sequence of reduced fractions
+with $\delta\to0$, uniformly over odd $N$ such that
+$x=\sqrt{c/R}\,Tb\Delta\in I$, we have
+\begin{equation}\label{eq:perfil}
+ 64c\delta^2\astc=16x^2(1-x)_+^2+o_I(1),
+ \qquad x\in I,\quad u_+=\max(u,0).
+\end{equation}
+The compact set may contain the transition $x=1$.
+\end{theorem}
+\begin{proof}
+Here $a/b$ is the given approximation, without requiring it to be a neighbor of
+order $L$. We have $b\to\infty$, $T=\sqrt{R/c}\,xb/\delta$, and
+$Lb\Delta=x+O(\delta/b)$. For any $w/z<R$ with $1\le z\le L$, $az-bw\ge1$, so
+that $b(zR-w)\ge1-Lb\Delta$. In particular $bg_L\ge(1-Lb\Delta)_+$.
+
+For the reverse inequality, choose the largest $z\le L$ with
+$az\equiv1\bmod b$ and $z<1/(b\Delta)$. It exists for large $b$, since
+$\min(L,1/(b\Delta))/b$ tends to infinity uniformly on $I$. Its distance to the
+smaller of the two cutoffs is at most $b$. With $w=(az-1)/b$, we have
+$0<zR-w=(1-zb\Delta)/b$, whence
+\[
+ (1-Lb\Delta)_+\le bg_L\le (1-Lb\Delta)_++\delta .
+\]
+Therefore $bg_L=(1-x)_++O(\delta)$, without dividing by $1-x$. Now
+$64c\delta^2 F=16x^2(bg_L)^2$ is uniformly bounded. In \eqref{eq:transf} the
+relative error tends to zero for all $T$ above a fixed threshold, and the
+additive error, once normalized, is $O(\delta^2)$. Since
+$\inf_{x\in I}T\to\infty$, \eqref{eq:perfil} follows.
+\end{proof}
+
+\tagline{Choice of odd integers.}
+For fixed $x_0>0$ set $T_0=\sqrt{R/c}\,x_0/(b\Delta)$ and choose an odd integer
+at bounded distance from $T_0^6$, even in a prescribed congruence class modulo
+eight. It follows that $T/T_0=1+O(T_0^{-6})$ as $T_0\to\infty$. The maximum of
+the profile is $1$ at $x_0=1/2$, since $x(1-x)=1/4-(x-1/2)^2$. This realizes
+peaks of height $\astc\sim1/(64c\delta^2)$ along these approximations.
+
+\begin{theorem}[Criterion and exponent]\label{th:expo}
+Under the hypotheses of Section~\ref{sec:modelo},
+\[
+ \astc=O(1)\ \Longleftrightarrow\ \gamma_+(R)>0,\qquad
+ \limsup_{N\to\infty}\frac{\log(1+\astc)}{\log T}
+ =2-\frac{2}{\mu_+(R)-1},
+\]
+with $1/\infty=0$.
+\end{theorem}
+\begin{proof}
+For the neighbors of order $L$, $\gamma_+/b^2\le\Delta<1/(bv)$.
+If $\gamma_+>0$, then $b>\gamma_+v$ and $b+v>L$ yield $b\gg L$.
+Hence $g_L<1/b\ll1/T$, and \eqref{eq:transf} applies.
+If $\gamma_+=0$, a sequence with $\delta\to0$ realizes the peaks of
+Theorem~\ref{th:perfil}.
+
+For $\mu_+<\infty$, fix $\nu>\mu_+$. The upper denominator $b$ of the neighbors
+tends to infinity by the irrationality of $R$. Either $b>L/2$, or $v>L/2$ and
+eventually $b^{-\nu}\le\Delta<2/(bL)$. In both cases $g_L\ll T^{-1/(\nu-1)}$.
+Inserting this into \eqref{eq:transf} and letting $\nu\downarrow\mu_+$ proves
+the upper bound. If $\mu_+=\infty$, $g_L\le1$ suffices.
+
+For $2<\nu<\mu_+$, use infinitely many approximations with $\Delta<b^{-\nu}$.
+Choosing $x\to1/2$, we have $T\gg b^{\nu-1}$ and
+$\astc\gg\delta^{-2}\gg T^2/b^2$. The logarithmic ratio has limit superior at
+least $2-2/(\nu-1)$. Let $\nu\uparrow\mu_+$, including when this supremum is
+infinite. If $\mu_+=2$, non-negativity suffices.
+\end{proof}
+
+\section{The envelope for almost every aperture}\label{sec:metrica}
+\begin{corollary}[Growth for almost every aperture]\label{cor:metrico}
+For Lebesgue-almost every $R>1$ and every fixed $c>0$, with fixed shift and
+bounded step sizes,
+\[
+ \liminf_N\astc=\frac1{4c},\qquad
+ \limsup_N\frac{\astc}{(\log T)^2}=\infty,\qquad
+ \limsup_N\frac{\log(1+\astc)}{\log\log T}=2 .
+\]
+The exponent describes the envelope. In particular, there is no pointwise
+equivalence $\astc\sim(\log T)^2$.
+\end{corollary}
+\begin{proof}
+The first limit has already been proved. Work on a unit interval with integer
+endpoints. For $\varepsilon>0$ and large $b$, the set
+$0<b(\ceil{bR}-bR)<(\log b)^{-1-\varepsilon}$ has measure
+$1/(b(\log b)^{1+\varepsilon})$. The series converges. Outside a null set the
+inequality holds only finitely many times. In \eqref{eq:dual}, if
+$\delta\ge1$, the product on the right is at most $1$. If $0<\delta<1$, then
+$a=\ceil{bR}$ and completing the square gives the upper bound
+$(\delta^{-1}+2+\delta)/4$. Thus $Lg_L=O((\log L)^{1+\varepsilon})$. By
+\eqref{eq:transf}, $\astc=O((\log T)^{2+2\varepsilon})$. Take a countable
+sequence of $\varepsilon$ tending to zero.
+
+For the lower bound, we prove the parity version needed of the
+Borel--Bernstein criterion, stated in \cite[Theorem 1.3]{R22}. Write
+$R=[a_0;a_1,a_2,\ldots]$. Conditioned on a prefix up to $a_n$, the tail
+$y=[0;a_{n+1},\ldots]$ has density proportional to $(q_n+q_{n-1}y)^{-2}$ on
+$(0,1)$. Indeed, $R=(p_n+p_{n-1}y)/(q_n+q_{n-1}y)$ and the determinant has
+modulus one. The ratio between the maximum and minimum of the density is at
+most four. The conditional probability that $a_{n+1}\ge k$ is therefore at
+least $1/(4k)$.
+
+Apply this estimate at $n=2j-1$, with $k_j=\ceil{j\log j}$ for $j\ge2$. By
+successive conditioning, the probability of avoiding these events from $j_0$ to
+$j_1$ is at most $\prod_{j=j_0}^{j_1}(1-1/(4k_j))$, which tends to zero for each
+$j_0$. Hence $a_{2j}\ge j\log j$ infinitely often almost surely. The upper
+bound on the same density yields
+$\mathbb E[(1+a_{n+1})^{1/2}\mid a_0,\ldots,a_n]\le C$, since $\sqrt{1+1/y}$ is
+integrable. By the recurrence, $q_n\le\prod_{i=1}^n(1+a_i)$. Therefore
+$\Pr(q_n>e^{Mn})\le(Ce^{-M/2})^n$. Choosing $M$ large and summing over $n$, we
+obtain $\log q_n=O(n)$ almost surely.
+
+The convergent $a/b=p_{2j-1}/q_{2j-1}$ lies \emph{above} $R$. The determinant
+identity gives $1/\delta=[a_{2j};a_{2j+1},\ldots]+q_{2j-2}/q_{2j-1}$, between
+$a_{2j}$ and $a_{2j}+2$. In particular $b/\delta\le3q_{2j}$. Along the selected
+indices, the odd-integer choice with $x\to1/2$ satisfies $\log T=O(j)$ and
+$\astc\gg(j\log j)^2$ by the profile. This yields both upper limits claimed.
+The exceptional sets used depend only on the digits and approximations of $R$.
+\end{proof}
+
+\section{Two quadratic spectra}\label{sec:espectros}
+In this section and the next we use \eqref{eq:regra}, with $B=0$. For the last
+direction $(u,v)$ write
+\[
+ G=v(vR-u),\qquad s=\sqrt{c/R}\,T/v,\qquad E=H_{u,v}(Q)-P_{u,v}.
+\]
+When $G$ is bounded and $s$ lies in a compact subset of $(0,\infty)$, we have
+$u/v=R+O(v^{-2})$ and $v(Q^2/N)-u=G/v+O(v^{-2})$. By \eqref{eq:altura},
+uniformly in this regime,
+\begin{equation}\label{eq:escala}
+ E=\frac{s^3G^2}{4c^{3/2}}+O(v^{-1}),\qquad
+ A/T=\frac{\sqrt c}{s}+O(v^{-2}).
+\end{equation}
+If the next lower record has denominator $v'$, the interval on which $(u,v)$ is
+the last direction runs from $s=1+o(1)$ to $s=v'/v+o(1)$, for the bounded
+ratios $v'/v$ considered below. Indeed, the product $K$ enters precisely when
+$cT^2>K-1$. The lists below also follow from the classification of one-sided
+records by Han\v{c}l and Turek \cite[Section 4]{R20}. We give the verifications
+via mediants.
+
+\begin{theorem}[Golden ratio and $\sqrt2$]\label{th:espectros}
+For $\varphi=(1+\sqrt5)/2$ and $c=1$ we have $\astc\to1/4$.
+For $R=\sqrt2$ set
+\[
+ S=2+\sqrt2,\quad \lambda=3+2\sqrt2,\quad d=2^{5/3},\quad
+ c_0=d/4,\quad c_b=(S/4)^{2/3},\quad c_1=(S/d)^2 .
+\]
+If $c\ge3/4$, the set of accumulation values is
+\begin{equation}\label{eq:acc}
+ \Acc\,\astc=
+ \begin{cases}
+ \{\pat\}\cup[\max(\pat,\sqrt c/S),1/d] & c_0<c<c_1,\\
+ \{\pat\} & \text{otherwise}.
+ \end{cases}
+\end{equation}
+The band is separated from the plateau for $c_b<c<c_1$. In particular, for
+$c=1$ the set is $\{1/4\}\cup[1-1/\sqrt2,2^{-5/3}]$.
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\input{figuras/espectros.tex}
+\caption{Accumulation values for $c=1$, on the same horizontal scale.
+Filled dots indicate included values. The band is the image of the open window
+of scales, with both endpoints adjoined by closure.}
+\label{fig:espectros}
+\end{figure}
+
+\begin{proof}
+\emph{Records.} For $\varphi$, starting from $(1,1)$, each lower record $(u,v)$
+has norm $u^2-uv-v^2=-1$. The upper fraction $(u+v,u)$ is a neighbor, since
+$v(u+v)-u^2=1$, and the sum $(2u+v,u+v)$ is the next lower record of the same
+norm. Indeed, the norm and sign follow by substitution, and any interior
+fraction has coordinates at least those of the sum. Thus $v'/v\to1+\varphi$ and
+$G\to1/\sqrt5$ by factoring the norm. At $c=1$,
+$\limsup E\le(1+\varphi)^3/20<1$. The first ceiling for $\alpha>0$ already has
+slack at least one. Hence $\fim=0$ eventually, and \eqref{eq:fronteira} yields
+convergence.
+
+For $\sqrt2$, start likewise from $(1,1)$. From each principal record
+$u^2-2v^2=-1$ pass to the upper neighbor $(u+2v,u+v)$, of norm $1$ and unit
+determinant with the principal. Add this upper neighbor once and twice to the
+principal, obtaining in order
+\[
+ (u,v)\ \longrightarrow\ (2u+2v,u+2v)\
+ \longrightarrow\ (3u+4v,2u+3v).
+\]
+The norms are $-1,-2,-1$. The same minimality of the sum in each unimodular
+pair rules out intermediate jumps. The limits of $G$ for the two lower types
+are $1/(2\sqrt2)$ and $1/\sqrt2$, since $G=(2v^2-u^2)/(R+u/v)$. The successive
+denominator ratios tend to $S$ and $\lambda/S=1+1/\sqrt2$. One complete cycle
+multiplies $T$ asymptotically by $\lambda$.
+
+\medskip\noindent
+\emph{The first ceiling.} For the intermediate records, by \eqref{eq:escala},
+$\limsup E\le(1+1/\sqrt2)^3/(8c^{3/2})<1$ when $c\ge3/4$. For the principal
+records, $E=s^3/(32c^{3/2})+o(1)$, with $\limsup E\le S^3/(32c^{3/2})<2$.
+Hence failure of the first ceiling can occur only at a principal record, and
+for large $N$ it is equivalent to
+\begin{equation}\label{eq:falha}
+ \ceil P+1\equiv a_W\pmod{\sigma_W},\qquad
+ 1+\epsilon<E,\qquad \epsilon=\ceil P-P .
+\end{equation}
+In that case $j_W=1$ and $s\ge d\sqrt c-o(1)$. For $A/T>\pat$ it is also
+necessary that $s\le4c^{3/2}+o(1)$.
+
+\medskip\noindent
+\emph{Competitors.} When \eqref{eq:falha} occurs, suppose that another
+direction $(w,z)$ covers $Q$ at $\alpha=A/T$. Set $h=z/v=O(1)$ and $y=Q^2/N$.
+Since $zu-wv\ge1$,
+\[
+ v(zy-w)\ge1+hG-O(v^{-1}).
+\]
+In \eqref{eq:folga}, rule \eqref{eq:regra} allows taking
+$C_0=B+1+\sigma_{\max}=0+1+8=9$. Since $\sqrt{wz}\le\sqrt X=O(T)$,
+\eqref{eq:altura} and \eqref{eq:folga} give $T^2(zy-w)^2=O(1)$, as $C(y,w/z)$
+is bounded away from zero. Thus $w/z=y+O(1/(zT))\to R$. Multiplying the
+rival's height excess by $h$, even if $h\to0$, we have
+\[
+ h(H_{w,z}(Q)-P_{w,z})\le
+ \frac{A}{\sqrt{wz}}\frac zv+9h
+ =\sqrt{\frac{u/v}{w/z}}+9h=1+9h+o(1),
+\]
+since both ratios tend to $R>0$. By \eqref{eq:altura}, the left-hand side is
+the product of $[v(zy-w)]^2$ by
+$C(y,w/z)(T/v)^3/\sqrt{w/z}=s^3/(4c^{3/2})+o(1)$. Hence
+\[
+ \frac{s^3}{4c^{3/2}}(1+hG)^2\le1+9h+o(1).
+\]
+Using $s^3\ge32c^{3/2}-o(1)$ and $G\to1/(2\sqrt2)$, this would require
+$7+(4\sqrt2-9)h+h^2\le o(1)$. The minimum of the polynomial is
+$7-(9-4\sqrt2)^2/4>4$. This contradiction holds even when $h\to0$. No threshold
+smaller than $A/T$ is possible, since in that case the rival would cover at
+equality. The same argument with $\alpha=A/T+o(1)$ rules out a tie in
+thresholds by choosing, for any putative tie, a value just to the right.
+Therefore $\fim=A/T$ upon failure and $\fim=0$ otherwise.
+
+\medskip\noindent
+\emph{Window and realization.} Write
+\begin{equation}\label{eq:janela}
+ l=d\sqrt c,\qquad h_c=\min(S,4c^{3/2}).
+\end{equation}
+Every limit above $\pat$ comes from a limiting scale in $[l,h_c]$, with value
+$\sqrt c/s$. The inequality $l<h_c$ is equivalent to $c_0<c<c_1$. Fix $s_0$ in
+this open window and a compact interval around it contained in the window. On
+this interval $E>1+\eta$ and $A/T>\pat$ with margin for large $v$, for some
+fixed $\eta>0$. In each odd congruence class modulo eight, $P=2\sqrt{KN}$
+traverses $\asymp v^4$ units in increments of $O(v^{-2})$, since $K\asymp v^2$
+and $N\asymp v^6$. One can impose the congruence of \eqref{eq:falha} and
+$0<\epsilon<\min(\eta,1)$. Shrinking the intervals and choosing successively
+larger cycles yields $\sqrt c/s_0$ as a limit. The endpoints follow by closure
+and the plateau by Theorem~\ref{th:reduz}. Equality $c=c_0$ allows contact only
+at the plateau itself. Separation of the band is equivalent to
+$\sqrt c/S>\pat$.
+
+\medskip\noindent
+\emph{The endpoint $c=c_1$.} The window collapses to $s=S$, and the preceding
+argument alone does not rule out an isolated point. We compute the loss at the
+cutoff for both record types. Set $\xi=u/v$, $D(\xi)=2(1+\xi)(2+\xi)$, and
+$\kappa=2v^2-u^2\in\{1,2\}$. The next product is $v^2D(\xi)/\kappa^2$, since
+the intermediate $(u,v)$ is followed by $(u+v,v+u/2)$. As long as this product
+has not entered, $cT^2\le v^2D(\xi)/\kappa^2-1$. Since $R^2-\xi^2=\kappa/v^2$
+and $R-Q^2/N=O(v^{-3})$, $Q$ lies to the right of the center for large $v$. By
+monotonicity up to $Q_0$ and \eqref{eq:altura},
+\[
+ E\le\frac{(D(\xi)-\kappa^2/v^2)^{3/2}}
+ {\kappa c^{3/2}\sqrt R\,(R+\xi)^2(\sqrt R+\sqrt\xi)^2}.
+\]
+Without the subtraction in the numerator, the function equals
+$S^3/(32\kappa c^{3/2})$ at $\xi=R$, and its logarithmic derivative there is
+$\frac32((1+R)^{-1}+(2+R)^{-1})-3/(2R)=0$. The error would be $O(v^{-4})$, but
+the subtraction reduces the value by $\asymp v^{-2}$ by the mean value theorem.
+Hence, for large $v$, $E<S^3/(32\kappa c^{3/2})$. For the principal record at
+$c=c_1$ this gives $E<1$, excluding the endpoint.
+\end{proof}
+
+\tagline{Range of the first-ceiling argument.}
+The cutoff $3/4$ is sufficient. Write $c_{\mathrm{int}}=S^2/16=\lambda/8<3/4$.
+The last estimate still gives $E<1$ for the intermediate records of norm $-2$
+and $E<2$ for the principal records when $c_{\mathrm{int}}\le c<3/4$ and $v$ is
+large. If $0<c<c_{\mathrm{int}}$, since $1+1/\sqrt2=S/2$, there is a closed
+interval of positive length in $1<s<S/2$ on which $s^3/(8c^{3/2})>1+2\eta$ for
+some $0<\eta<1$. On the intermediate records, \eqref{eq:escala} then gives
+$E>1+\eta$ for large $v$. Since $K$ is even, it suffices to take $P$ within
+$\eta$ below an even integer for the first ceiling $\ceil P+1$ to fail at $Q$.
+The increments of $P$ used in realizing the window guarantee such odd integers
+in every sufficiently late intermediate stage. Thus an analysis of the
+principal records alone no longer accounts for the spectrum.
+
+\section{Logarithmic frequency at \texorpdfstring{$\sqrt2$}{square root of 2}}\label{sec:lei}
+For a function $f$ on the odd integers, its logarithmic average up to $Y$ is
+\begin{equation}\label{eq:media}
+ \mathcal L_Y(f)=
+ \frac{\sum_{N\le Y,\ N\ \text{odd}}f(N)/N}
+      {\sum_{N\le Y,\ N\ \text{odd}}1/N}.
+\end{equation}
+For an event we use its indicator function. Natural density relative to the odd
+integers uses unweighted counts without the factor $1/N$.
+
+\begin{theorem}[Law of the excess]\label{th:massa}
+At $R=\sqrt2$, under the original rule and with $c\ge3/4$, the logarithmic
+frequency of $\astc>\pat$ is zero outside $(c_0,c_1)$. Inside that interval,
+with \eqref{eq:janela}, it is
+\begin{equation}\label{eq:massa}
+ p(c)=\frac{3}{16\log\lambda}\int_l^{h_c}
+       \left((s/l)^3-1\right)\frac{\dd s}{s}
+ =\frac{3}{16\log\lambda}
+   \left(\frac{(h_c/l)^3-1}{3}-\log(h_c/l)\right).
+\end{equation}
+The limiting law has mass $1-p(c)$ at $\pat$. On the open band of
+\eqref{eq:acc}, its density, without conditioning on the excess, is
+\[
+ \frac{3}{16\log\lambda}\left(\frac1{32a^3}-1\right)\frac1a .
+\]
+If $p(c)>0$, the excess event has no natural density relative to the odd
+integers.
+\end{theorem}
+
+\begin{proof}
+Fix a principal record of denominator $v$ and an odd congruence class of $N$
+modulo eight. In the interior of the stage, $K,\sigma_W,a_W$ are fixed. On any
+fixed subinterval of $s$, the variable $P=2\sqrt{KN}$ is asymptotically uniform
+modulo $\sigma_W$ with weight $1/N$. To see this, split the image into periods
+of $P$. On each $N$-interval of a congruence class, the difference between the
+sum of $1/N$ and one eighth of $\int\dd N/N$ is $O(v^{-6})$ by monotonicity.
+There are $O(v^4)$ periods, and the same estimate holds for a fixed subarc in
+each period. In the integral, $\dd N/N=2\dd P/P$, and $1/P$ varies relatively
+by $O(v^{-4})$ across a period. The two incomplete periods have total weight
+$o(1)$. This proves the claimed uniformity.
+
+By \eqref{eq:falha}, in the interior of $(l,h_c)$ the favorable length in each
+period tends to $(s/l)^3-1$, which is less than one. For the varying window,
+bound this length by its infimum and supremum on each piece of a partition, use
+\eqref{eq:escala}, and refine. The stage endpoints, equality of the cost with
+$\pat$, and the endpoints of the modular condition have measure zero. More
+precisely, scale errors near the endpoints lie in intervals of length $o(1)$ in
+$s$ and weight $o(1)$ per cycle. This also yields zero frequency at the contact
+$c=c_0$. The cutoff $c=c_1$ was already handled in Theorem~\ref{th:espectros}.
+
+For principal records, $u,v$ are odd by the recurrence. Multiplying by $K$
+permutes the four odd classes modulo eight, which carry equal asymptotic
+weight. The average of $1/\sigma_W$ is $(1/4+1/4+1/8+1/8)/4=3/16$. Within each
+stage $\dd N/N=6\dd s/s$. A complete cycle has length $\log\lambda+o(1)$ in
+$\log T$ and total weight $3\log\lambda+o(1)$ among odd integers. The last
+partial cycle has bounded weight. The ratio of sums over complete cycles tends
+to the ratio of per-cycle limits, yielding \eqref{eq:massa}.
+
+In the excess window, the substitution $a=\sqrt c/s$ gives
+$(s/l)^3=1/(32a^3)$ and $|\dd s/s|=|\dd a/a|$. Outside the excess,
+\eqref{eq:fronteira} concentrates the values at $\pat$ in the limit. Finally,
+fixed subintervals inside the intermediate stages have no excesses for large
+cycles. In $N$ they have a fixed endpoint ratio strictly greater than one. If a
+natural density existed, subtracting the counts at the endpoints of these
+intervals would force it to be zero. By partial summation the logarithmic
+frequency would then be zero, contradicting $p(c)>0$.
+\end{proof}
+
+\tagline{Exact evaluation at $c=1$.}
+Here $h_c=S$ and $l=d$. Since $d^3=32$, setting $z=S^3/32$ gives
+\begin{equation}\label{eq:p1}
+ p(1)=\frac{z-1-\log z}{16\log(3+2\sqrt2)}.
+\end{equation}
+For $y>1$, set $r=(y-1)/(y+1)$. Integrating the geometric series on $[0,r]$ and
+bounding the positive tail yields, for $n\ge1$,
+\begin{equation}\label{eq:log}
+ 0<\log y-2\sum_{k=0}^{n-1}\frac{r^{2k+1}}{2k+1}
+ \le\frac{2r^{2n+1}}{(2n+1)(1-r^2)} .
+\end{equation}
+Bracketing $\sqrt2$ by scaled integer roots and applying this formula at the
+rational endpoints certifies the digits without numerical quadrature. With
+denominator $10^{32}$ for the root and $32$ terms of the series for $\log z$
+and $\log(1+\sqrt2)=\tfrac12\log\lambda$, the rational computation in the
+accompanying code certifies
+\[
+ 0<10^{11}p(1)-90\,812\,812<1 .
+\]
+Hence $p(1)=0.00090812812\ldots$ by truncation.
+
+\tagline{An atom without finite equality.}
+For $c=1$, no odd $N$ yields $\astc=1/4$, even under the general rules of
+Section~\ref{sec:modelo}. If the sector is empty, the infimum is zero.
+Otherwise, replace $Q$ by each integer $q$ of the sector in
+Lemma~\ref{lem:indice}. By monotonicity and finiteness,
+\[
+ \astc=\max_{T^3<q\le Q,\ q\in\Z}\ \min_W
+          \frac{j_W(q)\sqrt{K}}{T}.
+\]
+The two extrema select a pair $(q,W)$ with $K=uv$ a positive integer. The
+ceilings, the residue, and $B$ only alter the integer $j=j_W(q)\ge0$. Equality
+would require $j>0$ and $N=4^6 j^6 K^3$, which is even even for odd $K$.
+Nevertheless, for $R=\sqrt2$ under the original rule, Theorem~\ref{th:massa}
+assigns mass $1-p(1)$, about $99.9091872\%$, to $1/4$. Indeed, outside the
+excess, \eqref{eq:fronteira} confines the values to $[1/4-M/T,1/4)$ for large
+$N$. The atom describes this concentration in the limit.
+
+\section{Dependencies}\label{sec:dep}
+\noindent\emph{This note makes no claim of bibliographic priority over the geometric constructions, filters, or external results used.}
+
+\tagline{Geometry and approximation.}
+The product-ordered list and mediants go back to Lehman \cite{R01}. Panti
+\cite{R17} supplies the weighted-denominator context. The statistics of
+Heersink \cite{R18} and of Boca, Heersink, and Spiegelhalter \cite{R19} concern
+gaps under congruence and divisibility constraints. Here, the reduction to $Q$,
+the control of the infimum, and the transfer \eqref{eq:transf} link the product
+cutoff to a single moving endpoint. The language of records comes from
+Han\v{c}l and Turek \cite{R20}. Ramharter's one-sided constant \cite{R21}
+contextualizes asymmetric approximation. The infimum over all fractions in
+$\gamma_+$ should not be confused with an asymptotic upper limit of
+reciprocals. The metric use of \cite{R22} is spelled out in
+Section~\ref{sec:metrica}, including a proof of the parity restriction.
+
+\tagline{Excursions and logarithmic laws.}
+Athreya and Margulis \cite{AthreyaMargulis} relate excursions of unipotent
+flows on the space of lattices to Diophantine approximation and distinguish the
+two one-sided exponents. Li \cite{LiBCZ} studies sums of the itinerary function
+along non-periodic orbits of the Boca--Cobeli--Zaharescu map. Here we measure
+the covering threshold of an integer grid. The profile \eqref{eq:perfil}
+follows from the determinant of the neighbors, and the logarithmic law weights
+odd integers by $1/N$. Neither dynamical result is used as a premise.
+
+\tagline{Self-containment and scope.}
+All proofs in this paper are self-contained. The general result on semialgebraic
+components of Coste \cite{R69} provides context for finiteness without
+determining which faces are attained. The logarithmic average runs over all odd
+integers, without primality hypotheses or external prime-distribution inputs.
+The finite checks below are independent of the asymptotic proofs.
+
+\section{Computational verifications}\label{sec:verif}
+\tagline{Finite checks.}
+The table collects three covering tests of the full sector. The integer $J$ is
+that of \eqref{eq:indice}. In the last row $R_5=(5+\sqrt{5^2+4})/2$. In all
+rows $c=1$.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Aperture & $N$ & Directions & $J$\\
+\midrule
+$\sqrt2$ & $2\,585\,640\,546\,677$ & $1\,444$ & $1\,189$\\
+$\sqrt2$ & $101\,084\,418\,406\,215\,589$ & $49\,062$ & $40\,391$\\
+$R_5$ & $187\,081\,479$ & $289$ & $45$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script \texttt{cobertura.py} enumerates the primitive pairs and computes
+$J$ directly. A second check verifies the covering of the sector. For
+$\alpha=\sqrt J/T$ use $\ceil{\sqrt{J/K}}$ in \eqref{eq:teto}. For the
+right-hand limit use $\floor{\sqrt{J/K}}+1$. For each integer ceiling $S_W$ the
+interval of covered integers is the solution set of
+\[
+ vq^2-S_Wq+uN\le0
+ \quad\Longleftrightarrow\quad
+ |2vq-S_W|\le\floor{\sqrt{S_W^2-4KN}} .
+\]
+Form the union of these intervals after restricting them to
+$[\floor{\sqrt N}+1,Q]$. In the third row, the last ratio is $31/6$ and its
+index is $186$. The ratio $5/1$ has index $45$. At equality, $31\,166$ and
+$31\,167$ are uncovered. Just to the right, the union covers the entire sector.
+This example shows why the minimum in \eqref{eq:indice} must include directions
+preceding the last one. In all three rows the enumeration confirms $J$, the
+failure of $Q$ at equality, and full coverage to the right. An additional check
+uses $N=3\,583\,274\,970\,036\,713\,431\,865$. Enumerating all $1\,612\,043$
+directions confirms $J=1\,372\,105$ for the endpoint alone.
+
+For the profile, \texttt{transicoes.py} uses the aperture
+$[1;2,16,2,64,2,256,2,1024,\overline1]$. At the four upper convergents of
+indices $1,3,5,7$, with $e=a-bR$, it verifies the bracketing of $bg_L$ by
+mediants at orders $\floor{1/(2e)}$, $\floor{1/e}$, and $\floor{1/e}+1$. It
+also checks the first modular return of the bases of $\varphi$, $\sqrt2$, and
+$R_5$, as well as the exact identity for phases and steps across the $289$
+directions of the example. These tests do not estimate a limiting law.
+
+The script \texttt{constantes.py} verifies algebraic inequalities for $\varphi$
+and $\sqrt2$, the modular weights, and the rational computation of
+\eqref{eq:p1}. It also checks the leading coefficient of the mean in
+Appendix~\ref{ap:um-digito} via the integral
+$\tfrac14\int_0^1 x(1-x)^2\dd x=1/48$ before logarithmic normalization. A
+second implementation generates the directions by mediants, checks the indices,
+and bounds the logarithms by an alternative series.
+
+As an example below $c_{\mathrm{int}}$, take $R=\sqrt2$, $c=2/3$, and
+$N=132\,089$. The cutoff $X=34$ leaves $4/3$ as the last ratio. At $Q=432$, the
+first ceiling is $2\,519$ and $Q(H_{4,3}(Q)-2\,519)=20$. This verifies the
+failure of that direction. We also checked the formulas for the top and the
+integral of $F_m$ in Appendix~\ref{ap:um-digito} across all $8\,255$ stages of
+$2\le m\le128$. The data, scripts, and reproduction instructions are provided
+in the supplementary material.
+
+\section{Limitations and open questions}\label{sec:limites}
+The parameters are fixed in the limit $N\to\infty$. Uniformity of the profile
+is local in $x>0$ for a fixed aperture. The classification for $\sqrt2$ in
+\eqref{eq:acc} starts at $c=3/4$. Covering all integers does not by itself
+yield a result on the entry of divisors. Theorem~\ref{th:duas-fases} gives the
+law for each fixed quadratic aperture. The separate argument of
+Proposition~\ref{prop:excecoes} limits the possible difference between the
+accumulation set and the support to finitely many points. Equality of the two
+sets is the open problem of Section~\ref{sec:faces}. In
+Theorem~\ref{th:um-digito}, the limit in $N$ precedes the limit in the period
+digit; no uniform rate for growing digits was obtained.
+
+\tagline{Resources and AI assistance.}
+AI assistance (Codex) was used in reading sources, bibliographic checks, proof
+reconstruction and auditing, writing, and programming. All deductions can be
+verified by hand. The exact checks were executed locally in Python using the
+standard library. The parity observation at $1/4$ was suggested in an external
+review.
+
+\appendix
+\section{A two-phase law for quadratic apertures}\label{ap:quadraticas}
+In this appendix $R>1$ is a quadratic irrational, $c>0$ is fixed, and
+\eqref{eq:regra} holds. The face analysis for the accumulation set is kept
+separate from weak convergence in law.
+
+\subsection{State, time, and directions}
+For the convergents of Section~\ref{sec:metrica}, take even indices $n$ and
+write
+\[
+ V=(u,v)=(p_n,q_n),\quad U=(a,b)=(p_{n+1},q_{n+1}),\quad av-bu=1,
+ \qquad R=\frac{u+ra}{v+rb},
+\]
+where $r=[a_{n+2};a_{n+3},\ldots]$. Eventual periodicity is Lagrange's
+classical theorem. To recall why it holds here, substitute $(u+ra)/(v+rb)$ into
+the irreducible integer quadratic polynomial of $R$ and multiply by $(v+rb)^2$.
+The leading and constant coefficients are bounded by the errors $O(b^{-2})$ and
+$O(v^{-2})$ of the convergents. The discriminant is fixed, since the change of
+variables is unimodular. Hence the linear coefficient is also bounded. There
+are only finitely many possible integer polynomials and finitely many tails
+$r$. The deterministic recurrence gives periodicity.
+
+Take the position of $n$ in the minimal period of the partial quotients and
+append the residues of $V,U$ modulo eight. Advance two indices per transition.
+The digit matrices are invertible modulo eight. Past the prefix, traverse a
+full cycle until the first return of the complete state. It may be necessary to
+repeat the purely geometric cycle. At a fixed state, $r$ is constant and
+\[
+ b/v=[a_{n+1};a_n,\ldots,a_1]=\ell+O(v^{-2}),\qquad m=\floor r.
+\]
+The reversed fraction up to the fixed prefix has denominator comparable to $v$
+by continuant symmetry. Replacing the remainder by the periodic continuation
+changes the value by $O(v^{-2})$ by the formula for two consecutive
+convergents. Both $r$ and $\ell$ are quadratic irrationals greater than one.
+
+For $0\le i<m$ the last vector is $V+iU$ from the entry of its product until
+the entry of $V+(i+1)U$. Indeed, adding $U$ still stays below $R$ and yields
+the smallest product strictly between the two unimodular vectors. The last
+vector in the chain, $V+mU$, is the next lower convergent. With
+\[
+ s=\sqrt{c/R}\,T/v,\qquad H=1+i\ell,\qquad Z=H+\ell ,
+\]
+the stage tends to $H<s<Z$. The direction of the inequalities at finite
+endpoints is governed by $cT^2>K-1$. The scale endpoints differ from their
+limits by $O(v^{-2})$, since the products are $Rv^2H^2+O(1)$ and
+$Rv^2Z^2+O(1)$. On the disjoint space of states and stages, the period in
+logarithmic time is
+\begin{equation}\label{eq:periodo}
+ \Lambda=\sum_{\text{states}}\sum_{i=0}^{m-1}\log(Z/H)
+         =\sum_{\text{states}}\log(1+m\ell).
+\end{equation}
+Here $\Lambda$ is a length in $\log T$. In Section~\ref{sec:espectros},
+$\lambda$ denoted the multiplicative factor of one geometric cycle.
+
+Write $W=pV+kU=(w,z)$ with $p,k\in\Z$ and set
+\begin{equation}\label{eq:coords}
+ h=p+k\ell,\quad d_W=\frac{rp-k}{1+\ell r},\quad
+ t=\frac{s^3}{4c^{3/2}},\quad B_W=\frac{d_W^2}{h}\quad(h>0).
+\end{equation}
+The limiting eligibility condition, away from the faces, is $\gcd(p,k)=1$,
+$h>0$, $d_W>0$, $h<s$. Indeed, $z/v=p+kb/v$ and $v(zR-w)=(rp-k)/(1+rb/v)$. For
+fixed coefficients the errors relative to $h,d_W$ are $O(v^{-2})$. Since $R>1$,
+$w/z\ge1$ eventually whenever $h,d_W>0$. The cutoff comes from
+$wz=Rv^2h^2+O(1)$. On the face $h=s$ one must retain the information of which
+side the sequence approached from. The last vector has $h=H$ and
+$d_W=g=(r-i)/(1+\ell r)$.
+
+\subsection{Why only finitely many directions can decide}\label{sec:finitas}
+For $E_W=H_W(Q)-P_W$ we have, for each fixed direction in \eqref{eq:coords}
+with $h,d_W>0$,
+\begin{equation}\label{eq:expand}
+ E_W=tB_W+O(v^{-1}),\qquad \frac{\sqrt{wz}}T=\sqrt c\,h/s+O(v^{-2}).
+\end{equation}
+Indeed,
+\[
+ H_W(Q_0)-P_W=\frac{T^3(zR-w)^2}{\sqrt R\,(\sqrt{zR}+\sqrt w)^2}.
+\]
+When replacing $Q_0$ by $Q$, the first derivative at the real point is
+$z-w/R=O(v^{-1})$ and the second is $O(v^{-2})$ on the adjacent unit interval.
+
+The last direction gives bounded cost. For any competitor that can win or tie,
+$j_W\ll T/z$ and $E_W\le j_W+9$ by Lemma~\ref{lem:indice}. Even without
+assuming fixed coefficients, we have $z=O(v)$ and replacing the target costs
+$O(\Delta+v^{-2})$ with $\Delta=|zR-w|$. Multiplying the preceding formula by
+$z$ implies $v^3\Delta^2\ll v+z\Delta$, hence $\Delta=O(v^{-1})$. The
+transformation $(p,k)\mapsto(z/v,v(zR-w))$ has bounded entries and determinant
+of modulus one. Its inverse is bounded, so $p,k$ lie in a finite set.
+Irrationality excludes $h=0$ and $d_W=0$ for nonzero vectors.
+
+The same finiteness holds directly in the limiting model below. In the interior
+of the stage, the last vector has $H<s$ and furnishes a candidate of bounded
+cost. Since $0<D_W\le\sigma_W\le8$, the floor in \eqref{eq:modelo} gives
+\[
+ t d_W^2-9h\le hJ_W\le t d_W^2 .
+\]
+With $0<h\le Z$ and $t$ bounded away from zero, this yields a bound on $d_W$
+for every cost at most that of this candidate. Inverting \eqref{eq:coords}
+gives finitely many pairs. This also guarantees that the minimum exists. In
+each state and stage, take the union of the finite lists of the integer problem
+and of the limit, including the last vector. For every retained pair with
+$h,d_W>0$, the excess heights and steps are uniformly bounded by
+\eqref{eq:expand}. The list holds up to the endpoints from the stage side,
+including for the subsequences in Section~\ref{sec:faces}.
+
+\subsection{The joint measure}
+Let $[b]_\sigma^+$ denote the representative of $b$ modulo $\sigma$ in
+$(0,\sigma]$, including for real $b$. In particular $[0]_\sigma^+=\sigma$. Fix
+an odd congruence class of $N$ modulo eight. Together with the residues of the
+basis, it determines $(\sigma_W,a_W)$ under the original rule. For
+$(x,y)\in[0,8)^2$ and each eligible direction define
+\begin{equation}\label{eq:modelo}
+ D_W=[px+ky-a_W]^+_{\sigma_W},\qquad
+ J_W=\max(0,\floor{tB_W-D_W}),\qquad M=\min_W hJ_W .
+\end{equation}
+At finite scale, with $x=H_V(Q)\bmod8$ and $y=H_U(Q)\bmod8$, we have
+$H_W(Q)=pH_V(Q)+kH_U(Q)$ exactly. Thus $D_W=H_W(Q)-s_W^-$ and
+$j_W=\max(0,\floor{E_W-D_W})$, since $s_W^-$ is an integer. The phases of
+different directions are not treated as independent.
+
+\begin{theorem}[Two-phase logarithmic law]\label{th:duas-fases}
+For a quadratic irrational $R>1$, fixed $c>0$, and rule \eqref{eq:regra},
+select a state, stage, and scale with measure $\dd s/(\Lambda s)$ on the
+disjoint union of the intervals $H<s<Z$ of \eqref{eq:periodo}. Use $h<s$ for
+the model cutoff. Independently, choose one of the four odd congruence classes
+with weight $1/4$ and two phases with measure $\dd x\dd y/64$ on $[0,8)^2$. The
+law of $\astc$ under \eqref{eq:media} converges weakly to that of
+\[
+ A_\infty=\max\{\pat,\sqrt c\,M/s\}.
+\]
+The logarithmic frequency of strict excess converges to
+$\Pr(\sqrt c\,M/s>\pat)$.
+\end{theorem}
+
+\begin{proof}
+Fix a recurrent state, an odd congruence class, and a compact interval in the
+interior of a stage. For a fixed mode $(j,k)\in\Z^2\setminus\{(0,0)\}$ of the
+side-eight torus, replacing $Q$ by $Q_0$ in both heights alters the exponential
+by $O_{j,k}(v^{-1})$, including for the upper vector $U$. The new exponential
+is $e(C_v\sqrt N)$, where $e(x)=\exp(2\pi\mathrm i x)$ and
+\[
+ C_v=\frac{j(vR+u)+k(bR+a)}{8\sqrt R},\qquad
+ \frac{C_v}{v}\ \longrightarrow\ \frac{\sqrt R}{4}(j+k\ell)\ne0 .
+\]
+The last inequality uses the irrationality of $\ell$. No uniform bound over
+varying modes is claimed.
+
+On the corresponding interval $I_v$ of real numbers $n\asymp v^6$, set
+$f(n)=e(C_v\sqrt n)/n$. The difference between the sum over a progression of
+step eight and $\frac18\int_{I_v} f(n)\dd n$ is bounded by a constant times
+\[
+ \sup_{I_v}|f|+\int_{I_v}|f'(n)|\dd n
+ \ll v^{-6}+\int_{I_v}(n^{-2}+|C_v|n^{-3/2})\dd n=O(v^{-2}).
+\]
+This follows by comparing each term with the integral over its step-eight
+interval and handling both endpoints. In the integral, substitute $n=v^6u$. The
+phase is $C_vv^3\sqrt u$ and $u$ lies in a positive compact interval. One
+integration by parts yields $O((|C_v|v^3)^{-1})=O(v^{-4})$. At the zero mode,
+$\dd N/N=6\dd s/s$ remains, with the factor $1/8$ per class.
+
+Let $\nu_v$ be the sum of the masses $1/N$ at $(s,x,y)$ in this class and
+stage, using the exact phases. Project scales falling outside $[H,Z]$ onto the
+nearest endpoint. The $O(v^{-2})$ differences at the endpoints cost
+$O(v^{-2})+O(v^{-6})$ in mass, by the zero-mode estimate. On the compact space
+$[H,Z]\times(\R/8\Z)^2$ we have
+\[
+ \nu_v\ \Longrightarrow\ \nu=\frac68\,\frac{\dd s}{s}
+                              \frac{\dd x\dd y}{64}.
+\]
+Indeed, for a continuous test function, freeze $s$ on each piece of a fine
+partition and approximate each phase function uniformly by a trigonometric
+polynomial, by the Stone--Weierstrass theorem on the torus. The total mass is
+bounded. For each accuracy, the partition and modes are fixed before letting
+$v\to\infty$. The zero mode also controls the strips near the endpoints as the
+interior is exhausted.
+
+Collect in $D$ the endpoints, the planes $s=h$, and, for each pair in the
+finite list, the faces
+\[
+ px+ky-a_W\in\sigma_W\Z,\qquad tB_W-D_W\in\Z
+ \quad\text{on each affine branch of }D_W.
+\]
+The first condition includes the jump from $\sigma_W$ to values near zero.
+Since $\sigma_W\mid8$, changing the lift of the phases does not alter the
+representative. Adjoin, for each possible value of $M$, the set
+$\sqrt c\,M/s=\pat$, which is empty or a single scale. Take the closures of
+these pieces. They are finitely many by Section~\ref{sec:finitas}, since only
+finitely many branches and floors occur on the fundamental square. We have
+$\nu(D)=0$, because in $(x,y,t)$ each piece is contained in a plane and the
+measure has a density. Let $D_\eta$ be the closed $\eta$-neighborhood of $D$
+for $\eta>0$. Then $\limsup_v\nu_v(D_\eta)\le\nu(D_\eta)$, by continuous
+majorants of the indicator of a closed set, and $\nu(D_\eta)\to0$.
+
+Outside $D_\eta$ there is uniform margin in all comparisons, by compactness of
+$\{\operatorname{dist}(\cdot,D)\ge\eta\}$. Indeed,
+$cT^2-(wz-1)=Rv^2(s^2-h^2)+O(1)$ has the sign of $s-h$ for large $v$. We use
+the \emph{exact} phases in both costs, so the representative is the same. Since
+$tB_W-D_W$ stays uniformly bounded away from the integers, the $O(v^{-1})$ error
+in \eqref{eq:expand} preserves each floor. The minimum of a finite list varies
+by at most the largest error of its entries, whence
+$\fim=\sqrt c\,M/s+O(v^{-2})$ on this region. By \eqref{eq:fronteira},
+$|\astc-\max(\pat,\fim)|\le M_0/T$ for a constant $M_0$. Moreover,
+$\astc>\pat\iff\fim>\pat$ for large $N$. The excess indicator therefore
+stabilizes, even with the atom created by the maximum.
+
+Let $f_N$ be a bounded continuous test function applied to $\astc$ or the
+indicator of the excess. Denote by $f$ the corresponding function in the model
+and by $L_f$ a common bound on their moduli. The product of $f$ with
+$\min(1,\operatorname{dist}(\cdot,D)/\eta)$, extended by zero on $D$, is
+continuous. Outside $D_\eta$ the error relative to $f_N$ tends uniformly to
+zero. Applying weak convergence to the product, we obtain, in the fixed stage
+and class,
+\[
+ \limsup_{v\to\infty}\left|\sum_N f_N/N-\int f\dd\nu\right|
+ \le 2L_f\limsup_{v\to\infty}\nu_v(D_\eta)+L_f\nu(D_\eta)
+ \le 3L_f\nu(D_\eta).
+\]
+Now let $\eta\downarrow0$. Summing over the stages and the four classes, each
+complete cycle has weight $3\Lambda+o(1)$. The last incomplete cycle has
+bounded weight. The ratio of sums over cycles yields the weights and both
+limits in the statement.
+\end{proof}
+
+\subsection{Masses, support, and boundaries}\label{sec:faces}
+\tagline{Consequences in the model.}
+On regions of fixed representatives and directions, $D_W$ is affine in the
+phases. For a positive winner with $J_W=j\ge1$ and weight $w_*=hj$ we require
+\[
+ tB_W-j-1<D_W\le tB_W-j,\qquad
+ D_{W'}\le tB_{W'}-\ceil{w_*/h_{W'}}\quad(W'\ne W),
+\]
+where $h_{W'}$ denotes the $h$-coordinate of direction $W'$. Two distinct
+primitive directions cannot tie at positive cost. Indeed,
+$j(p+k\ell)=j'(p'+k'\ell)$ equates both integer coefficients, and primitivity
+determines the direction via the sign of $h$. Include $0<D_W\le\sigma_W$ for
+each row, the entries $t=h^3/(4c^{3/2})$, and the excess cutoff
+$t<16c^3w_*^3$. We obtain bounded polyhedra in $(x,y,t)$, with the boundary
+conventions already fixed.
+
+Between two consecutive vertex heights, each vertex of the planar section
+depends affinely on $t$. The determinant area formula yields, after dividing by
+$64$, a polynomial $a+bt+et^2$. Since $\dd s/s=\dd t/(3t)$, the mass on
+$[t_1,t_2]$, before the class factor, is
+\[
+ \frac{a\log(t_2/t_1)+b(t_2-t_1)+e(t_2^2-t_1^2)/2}{3\Lambda}.
+\]
+On the cell, $A_\infty=w_*/(4t)^{1/3}$. By change of variable, the density on
+each piece is a combination of $\alpha^{-1},\alpha^{-4}$, and $\alpha^{-7}$.
+Only cells of positive volume contribute. The union of the closures of their
+images gives finitely many bands above the plateau, with algebraic endpoints
+for algebraic $c$. There is no atom above $\pat$. On the initial stage $i=0$ we
+have $g=r/(1+\ell r)<1$. For $s$ close to one, $sg<1$, and the last vector
+gives cost at most $(sg)^2/(4c)<\pat$. Hence the plateau has positive mass.
+
+On a fixed subinterval of this stage with uniform margin, the same bound and
+\eqref{eq:expand} prevent excess at the integers for large cycles. Thus, as in
+Section~\ref{sec:lei}, positive logarithmic frequency of the excess precludes a
+natural density.
+
+\begin{proposition}[Values outside the support]\label{prop:excecoes}
+Under the hypotheses of Theorem~\ref{th:duas-fases},
+$\supp A_\infty\subseteq\Acc\,\astc$ and
+$\Acc\,\astc\setminus\supp A_\infty$ is finite.
+\end{proposition}
+\begin{proof}
+Every open neighborhood of a point in the support has positive limiting mass.
+By weak convergence, the lower logarithmic frequency in it is positive. Since a
+finite set of odd integers has zero frequency, the inclusion follows by taking
+shrinking neighborhoods. By Theorem~\ref{th:reduz} and the atom already proved,
+we need only consider limits $a>\pat$.
+
+\emph{Sides of the cells.}
+Extract from a sequence with $\astc\to a$ a subsequence of fixed state, stage,
+and class, with $t_n\to t_0$ and exact phases $\theta_n\to\theta_0$. Use lifts
+of the phases in $[0,8]^2$ and allow perturbations in $\R^2$, projected back to
+the torus. Since $\sigma_W\mid8$, this creates no artificial faces. Within the
+finite list of Section~\ref{sec:finitas}, fix by extraction the eligible
+subset. For each member, with $n_W=(p,k)$, also fix the integer $b_W$ of the
+affine branch $L_W(\theta)=n_W\cdot\theta-a_W-b_W\sigma_W$ representing
+$D_W(\theta_n)$ and the floor $r_W=\floor{E_{W,n}-L_W(\theta_n)}$ before
+truncation at zero. Here $E_{W,n}$ is the height excess at term $n$. The
+integers $b_W,r_W$ have finitely many possibilities, since the phases and
+excesses are bounded. At each term,
+\begin{equation}\label{eq:lados}
+ 0<L_W(\theta_n)\le\sigma_W,\qquad
+ E_{W,n}-r_W-1<L_W(\theta_n)\le E_{W,n}-r_W .
+\end{equation}
+In the limit the closed inequalities hold with $t_0B_W$ in place of $E_{W,n}$.
+It may happen that $L_W(\theta_0)=0$ even though the representative
+$D_W(\theta_0)$ is $\sigma_W$. By \eqref{eq:expand} and \eqref{eq:fronteira},
+\[
+ a=\frac{w_*}{(4t_0)^{1/3}},\qquad
+ w_*=\min_W h_W\max(0,r_W)>0 ,
+\]
+where $h_W=p+k\ell$. There are finitely many possible weights throughout the
+argument.
+
+\emph{Heights to separate.}
+Include in a set $\mathcal T$ the stage endpoints and the entries $s=h_W$ in
+the $t$-coordinate. Outside $\mathcal T$, the eligibility of the subsequence
+coincides locally with that of the model. The equality lines of
+\eqref{eq:lados} in the model are either fixed or moving, namely
+\[
+ n_W\cdot\theta=C,\qquad n_W\cdot\theta=C'+tB_W,\qquad C,C'\in\Z .
+\]
+Include in $\mathcal T$ the coincidences of a fixed line and a moving line for
+the same direction, each occurring at a unique height since $B_W>0$. Include
+also the incidences of three distinct directions with at least one moving line.
+We show that each triple determines at most one height.
+
+The normals of two distinct directions are linearly independent, by primitivity
+and $h_W>0$. The linear relation among three normals has integer coefficients
+that are all nonzero, by $2\times2$ minors. Applied to the right-hand sides, it
+determines $t$ if there is only one moving line. With two moving lines, it
+suffices that $B_1/B_2$ be irrational.
+
+To verify this, use $\bar\ell=-1/r$, with the bar denoting quadratic
+conjugation. Indeed, the product $P$ of the matrices
+$\left(\begin{smallmatrix}a&1\\1&0\end{smallmatrix}\right)$ of the partial
+quotients in a period starting at $a_{n+2}$ has eigenvector
+$(r,1)^{\mathsf T}$. Its transpose, which reads the period in reverse order
+starting from $a_{n+1}$, has eigenvector $(\ell,1)^{\mathsf T}$ for the same
+dominant eigenvalue. The eigenvalues are distinct and conjugate, since the
+dominant one is irrational by the second row of $P$ and the irrationality of
+$r$. Both vectors have coordinates in the field of this eigenvalue. The
+conjugate eigenvector of the transpose is orthogonal to $(r,1)^{\mathsf T}$, as
+desired. Thus $d_W=r\bar h_W/(1+\ell r)$. If $u=h_1/h_2$ and
+$B_1/B_2=\bar u^2/u$ were rational, conjugation would give $u^3=\bar u^3$.
+Since both are real, we would have $u=\bar u\in\mathbb Q$, making the normals
+proportional. With three moving lines, applying the invertible transformation
+$(p,k)\mapsto(h_W,d_W)$ to the first two columns of the matrix with rows
+$(p,k,B_W)$, followed by dividing each row by $h_W$, yields rows
+$(1,d_W/h_W,(d_W/h_W)^2)$. The parameters are distinct by linear independence
+of the normals. The Vandermonde determinant is nonzero, which uniquely
+determines $(\theta,t)$. This proves the finiteness of $\mathcal T$ upon taking
+the union over all possible lists and branches.
+
+\emph{Lateral perturbations.}
+Suppose $t_0\notin\mathcal T$. We want to make all four inequalities in each
+row of \eqref{eq:lados} strict in the model at $t=t_0$, without changing the
+branches or floors. Call an equality at $\theta_0$ incident. Per direction
+there is at most one, since the two endpoints of each interval are distinct and
+coincidences between the intervals have been excluded.
+
+If a moving line is incident, there are at most two incident lines. Choose
+$Y\in\R^2$ solving $n_W\cdot Y=1$ at each incident lower endpoint and
+$n_W\cdot Y=-1$ at each incident upper endpoint. The system is solvable by
+linear independence of the normals. At $\theta_0+\varepsilon Y$, for small
+$\varepsilon>0$, all comparisons become strict, since the remaining ones
+already had margin. This includes both sides of the floor, even if $r_W\le0$.
+
+If no moving line is incident, the floors have strict margin at
+$(\theta_0,t_0)$, but several representative faces may be incident. Start from
+$\theta_n$ and choose
+\[
+ 0<\varepsilon_n<\min\left\{1/n,\ \min_W L_W(\theta_n)/h_W\right\},
+ \qquad \theta'_n=\theta_n-\varepsilon_n(1,\ell).
+\]
+The minimum is positive by the open side of \eqref{eq:lados}. On the same
+branch, $0<L_W(\theta'_n)=L_W(\theta_n)-\varepsilon_n h_W<\sigma_W$, even if
+$L_W(\theta_n)=\sigma_W$. Since $\theta'_n\to\theta_0$, both sides of each
+floor with $t_0B_W$ are strict for large $n$. Starting directly from $\theta_0$
+could violate the open side when the representative tends to zero.
+
+In either case, we obtain a point where all inequalities are strict at height
+$t_0$. A sufficiently small ball simultaneously preserves these inequalities
+and the eligible list, since $t_0$ is neither an entry nor a stage endpoint.
+Its projection onto the phase torus, keeping the $t$-coordinate, has positive
+measure for the chosen state and class. There the weight is $w_*$, and the
+continuous function $w_*/(4t)^{1/3}$ equals $a>\pat$ at $t_0$. Every
+neighborhood of $a$ therefore receives positive mass. Outside the support only
+values $w_*/(4t_0)^{1/3}$ with $t_0\in\mathcal T$ can remain, finitely many in
+number.
+\end{proof}
+
+\begin{problem}
+Under the hypotheses of Theorem~\ref{th:duas-fases}, does
+$\Acc\,\astc=\supp A_\infty$ hold for every $R$ and every $c$?
+\end{problem}
+At heights in $\mathcal T$, the closed inequalities may describe a cell of zero
+volume. The errors in \eqref{eq:expand} can then decide which side the integer
+terms fall on. Proposition~\ref{prop:excecoes} neither rules out such limits
+nor provides an example outside the support.
+
+\clearpage
+\section{The second limit in the single-digit family}\label{ap:um-digito}
+For a positive integer $m$, set $R_m=[\overline m]=(m+\sqrt{m^2+4})/2$. In
+particular, $R_2=1+\sqrt2$ differs from the aperture $\sqrt2$ of
+Section~\ref{sec:lei}. Use $c=1$ and the original rule. Denote by $A_m$ the
+random variable of Theorem~\ref{th:duas-fases} for this aperture. The
+interpretation in terms of integers requires first letting $Y\to\infty$ in
+\eqref{eq:media} for fixed $m$, and only then taking $m\to\infty$.
+
+\begin{theorem}[Iterated limits in the single-digit family]\label{th:um-digito}
+For the variables $A_m$ above, with $m\ge2$, as $m\to\infty$,
+\[
+ \Pr(A_m>1/4)\to\frac12,\qquad
+ \frac{\log(4A_m)}{2\log m}\ \Longrightarrow\
+ \frac12\delta_0+\frac12\operatorname{Unif}[0,1],
+\]
+\[
+ \sup\supp A_m\sim\frac{m^2}{64},\qquad
+ \mathbb E A_m\sim\frac{m^2}{96\log m}.
+\]
+Here $\delta_0$ is the unit mass at zero. The supremum is that of the support
+of the limiting law for each $m$, excluding any exceptional accumulation values.
+\end{theorem}
+
+\begin{proof}
+For each fixed $m$, Theorem~\ref{th:duas-fases} gives the law and the excess
+frequency. The means of $\astc$ also converge, since Section~\ref{sec:finitas}
+and \eqref{eq:fronteira} provide a bound that may depend on $m$. We now pass to
+the limit in the laws thus obtained.
+
+In all modular copies of the geometry, $\ell=r=R_m=m+O(1/m)$. The stages of
+each copy partition $[1,1+m\ell]$ up to endpoints. Thus, by \eqref{eq:periodo},
+the marginal of $s$ is $\dd s/(sL_m)$, with $L_m=\log(1+m\ell)=2\log\ell$. In
+stage $i$, write $g=(r-i)/(1+\ell r)$ and $F_m=(sg)^2/4$.
+
+For every eligible direction, \eqref{eq:coords} gives
+$p=h/(1+\ell r)+\ell d_W>0$, hence $p\ge1$. Since
+$h=pH+(k-ip)\ell<s<Z=H+\ell$, we have $k\le ip$. Therefore
+$d_W=pg+(ip-k)/(1+\ell r)\ge g$, with equality for $V+iU$. Dividing the bounds
+on $hJ_W$ from Section~\ref{sec:finitas} by $s$, using $t=s^3/4$, and taking
+the minimum, we obtain almost surely
+\begin{equation}\label{eq:nove}
+ \max(1/4,F_m-9)\le A_m\le\max(1/4,F_m).
+\end{equation}
+
+Stage $i=0$ occupies $\log(1+\ell)/\log(1+m\ell)\to1/2$ of the measure. On it
+$g=1/\sqrt{m^2+4}$, so $F_m\le1/4$ except on a strip of logarithmic length
+$O(1/m)$ near the end. The other part has $s\in[1+\ell,1+m\ell]$. Conditioned
+on it, $\log(s/m)/\log m$ is uniform on an interval whose endpoints tend to
+zero and one. On $m^{1+\varepsilon}<s<m^{2-\varepsilon}$, for fixed
+$0<\varepsilon<1/2$, we have $i=o(m)$, $mg\to1$ uniformly, and $F_m\to\infty$
+uniformly. By \eqref{eq:nove}, $A_m/F_m\to1$ on this region. There the
+normalized logarithm differs from $\log(s/m)/\log m$ by $o(1)$. Discarding the
+endpoints loses mass $O(\varepsilon)+o(1)$. Letting $\varepsilon\downarrow0$
+yields the strict probability and the mixture.
+
+For the top and the mean, set $\rho=1/\ell$, $D=\ell+\rho=\sqrt{m^2+4}$, and
+$x=s/\ell$. In stage $i$,
+\[
+ i+\rho<x<i+1+\rho,\qquad F_m=\frac{x^2(m-i+\rho)^2}{4D^2}.
+\]
+Each right endpoint is approached from within on intervals of positive measure.
+There the factors $i+1+\rho$ and $m-i+\rho$ have sum $D+1$ and difference
+$2i+1-m$, of minimum modulus zero or one. Hence
+\[
+ \operatorname*{ess\,sup} F_m
+ =\frac{\big((D+1)^2-\mathbf 1_{\{2\mid m\}}\big)^2}{64D^2}.
+\]
+Integrating against $\dd x/(xL_m)$ and setting $j=m-i$, we obtain
+\[
+ 8D^2L_m\,\mathbb E F_m
+ =\sum_{j=1}^m(j+\rho)^2\big(2(m-j+\rho)+1\big)
+ =\frac{m}{6}(D^3+2D^2+4D+5).
+\]
+For the last equality, the values $j+\rho$ have mean $(D+1)/2$, variance
+$(m^2-1)/12$, and vanishing centered third moment by symmetry. The factor in
+parentheses in the sum is $2D+1-2(j+\rho)$.
+
+By \eqref{eq:nove}, $|A_m-F_m|\le9$ almost surely, so both the means and the
+essential suprema differ by at most nine. Since $D=m+O(m^{-1})$ and
+$L_m=2\log m+O(m^{-2})$, it even follows that
+\[
+ \sup\supp A_m=\frac{m^2+4m}{64}+O(1),\qquad
+ \mathbb E A_m=\frac{m^2+2m}{96\log m}+O(1).
+\]
+Here we used that the supremum of the support is the essential supremum of the
+random variable.
+\end{proof}
+
+None of these estimates authorizes exchanging the limits or prescribing
+$m=m(N)$. The onset index of an asymptotic regime may depend on the aperture.
+
+\bibliographystyle{unsrt}
+\bibliography{referencias}
+\end{document}

@@ -1,0 +1,21 @@
+% Same scale on both lines. Coordinates are for drawing only.
+\begingroup
+\setlength{\unitlength}{1pt}
+\edef\inicio{\fpeval{55+290*((1-1/sqrt(2))-1/4)/(2^(-5/3)-1/4)}}
+\edef\largura{\fpeval{345-\inicio}}
+\begin{picture}(395,89)
+ \put(0,64){\makebox(37,0)[r]{$\varphi$}}
+ \put(0,34){\makebox(37,0)[r]{$\sqrt2$}}
+ \color{tinta!35}
+ \put(48,64){\line(1,0){310}}
+ \put(48,34){\line(1,0){310}}
+ \color{tinta}
+ \put(55,64){\circle*{5}}\put(55,34){\circle*{5}}
+ \put(55,13){\makebox(0,0){$1/4$}}
+ \put(\inicio,13){\makebox(0,0){$1-1/\sqrt2$}}
+ \put(345,13){\makebox(0,0){$2^{-5/3}$}}
+ \color{mar}\linethickness{2.4pt}
+ \put(\inicio,34){\line(1,0){\largura}}
+ \put(\inicio,34){\circle*{5}}\put(345,34){\circle*{5}}
+\end{picture}
+\endgroup
